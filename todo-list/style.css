@@ -1,0 +1,351 @@
+/* =========================================================
+   Ledger — a to-do list styled like a hand-ruled notebook
+   Token system
+   ========================================================= */
+:root {
+  --paper:      #F2F5EF;
+  --paper-line: #DDE5D8;
+  --ink:        #1B2B22;
+  --ink-soft:   #4B5C50;
+  --moss:       #3F6B4C;
+  --moss-dark:  #2E5038;
+  --amber:      #C8933E;
+  --rose:       #B4503F;
+  --card:       #FFFFFF;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Work Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(27, 43, 34, 0.06), 0 8px 24px rgba(27, 43, 34, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 39px,
+      var(--paper-line) 40px
+    ),
+    var(--paper);
+  font-family: var(--font-body);
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+/* =========================================================
+   Layout
+   ========================================================= */
+.ledger {
+  width: 100%;
+  max-width: 560px;
+}
+
+.ledger__header {
+  margin-bottom: 28px;
+}
+
+.ledger__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin: 0 0 6px;
+}
+
+.ledger__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-optical-sizing: auto;
+}
+
+.ledger__count {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* =========================================================
+   Add task row
+   ========================================================= */
+.add-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.add-row__input {
+  flex: 1;
+  padding: 13px 16px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  border: 1.5px solid var(--paper-line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  outline-offset: 2px;
+}
+
+.add-row__input::placeholder {
+  color: #9AA69C;
+}
+
+.add-row__input:focus-visible,
+.search-row__input:focus-visible,
+.add-row__button:focus-visible,
+.task-icon-btn:focus-visible,
+.task__checkbox:focus-visible {
+  outline: 2px solid var(--moss);
+}
+
+.add-row__button {
+  padding: 13px 20px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  background: var(--moss);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.add-row__button:hover { background: var(--moss-dark); }
+.add-row__button:active { transform: scale(0.98); }
+
+.add-row__error {
+  color: var(--rose);
+  font-size: 0.85rem;
+  margin: 0 0 14px 2px;
+  font-family: var(--font-mono);
+}
+
+/* =========================================================
+   Search row
+   ========================================================= */
+.search-row {
+  position: relative;
+  margin: 20px 0 22px;
+}
+
+.search-row__icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.search-row__input {
+  width: 100%;
+  padding: 11px 16px 11px 40px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.6);
+  color: var(--ink);
+}
+
+.search-row__input:focus {
+  background: var(--card);
+  border-color: var(--paper-line);
+}
+
+/* =========================================================
+   Task list
+   ========================================================= */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: rise 0.18s ease;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.task__checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1.8px solid var(--moss);
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s ease;
+}
+
+.task__checkbox:checked {
+  background: var(--moss);
+}
+
+.task__checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg);
+}
+
+.task__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task__text {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+  word-break: break-word;
+  color: var(--ink);
+}
+
+.task--completed .task__text {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--moss);
+  text-decoration-thickness: 1.5px;
+}
+
+.task__edit-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 6px 8px;
+  border: 1.5px solid var(--moss);
+  border-radius: 6px;
+  color: var(--ink);
+}
+
+.task__actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.task-icon-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.task-icon-btn:hover {
+  background: var(--paper-line);
+  color: var(--ink);
+}
+
+.task-icon-btn--delete:hover {
+  background: #F3E1DD;
+  color: var(--rose);
+}
+
+.task-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* =========================================================
+   Empty state
+   ========================================================= */
+.empty-state {
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  padding: 40px 10px;
+}
+
+/* =========================================================
+   Responsive design
+   ========================================================= */
+
+/* Tablet */
+@media (max-width: 720px) {
+  .ledger { max-width: 480px; }
+  .ledger__title { font-size: 2.3rem; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  body { padding: 28px 14px; }
+
+  .ledger__title { font-size: 2rem; }
+
+  .add-row {
+    flex-direction: column;
+  }
+
+  .add-row__button {
+    width: 100%;
+  }
+
+  .task {
+    padding: 12px;
+  }
+
+  .task__actions {
+    flex-direction: column;
+  }
+}
+
+/* Small phones */
+@media (max-width: 340px) {
+  .ledger__title { font-size: 1.7rem; }
+  .task__text { font-size: 0.92rem; }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .task { animation: none; }
+  .add-row__button { transition: none; }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — A To-Do List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="ledger">
+    <header class="ledger__header">
+      <p class="ledger__eyebrow">Today's list</p>
+      <h1 class="ledger__title">Ledger</h1>
+      <p class="ledger__count" id="taskCount">0 tasks, 0 done</p>
+    </header>
+
+    <form class="add-row" id="addForm">
+      <input
+        type="text"
+        id="taskInput"
+        class="add-row__input"
+        placeholder="Write a task…"
+        autocomplete="off"
+        maxlength="120"
+      >
+      <button type="submit" class="add-row__button" id="addTaskBtn">Add task</button>
+    </form>
+    <p class="add-row__error" id="inputError" hidden>Write something before adding it.</p>
+
+    <div class="search-row">
+      <svg class="search-row__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="13.1" y1="13.1" x2="18" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-row__input"
+        placeholder="Search tasks…"
+        autocomplete="off"
+      >
+    </div>
+
+    <ul class="task-list" id="taskList" aria-live="polite"></ul>
+
+    <p class="empty-state" id="emptyState" hidden>Nothing here yet — the page is an invitation, not a verdict.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
